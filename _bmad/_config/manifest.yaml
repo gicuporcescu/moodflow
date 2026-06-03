@@ -1,0 +1,30 @@
+installation:
+  version: 6.6.0
+  installDate: 2026-05-16T22:43:49.775Z
+  lastUpdated: 2026-05-16T22:43:49.775Z
+modules:
+  - name: core
+    version: 6.6.0
+    installDate: 2026-05-16T22:43:49.550Z
+    lastUpdated: 2026-05-16T22:43:49.721Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: bmm
+    version: 6.6.0
+    installDate: 2026-05-16T22:43:49.541Z
+    lastUpdated: 2026-05-16T22:43:49.721Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: cis
+    version: v0.2.0
+    installDate: 2026-05-16T22:43:49.680Z
+    lastUpdated: 2026-05-16T22:43:49.775Z
+    source: external
+    npmPackage: bmad-creative-intelligence-suite
+    repoUrl: https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
+    channel: stable
+    sha: 14a63b893c07173b7a6cfe0fb6a9a72ba51d3cf1
+ides:
+  - claude-code
