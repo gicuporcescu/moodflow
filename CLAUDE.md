@@ -28,6 +28,8 @@ Two-screen flow today, all state passed through the URL (no client store, no API
 2. **`/mood`** (`src/app/mood/page.tsx`) — renders `MoodCheckIn` (client). Picks a mood, opens `QuickStartOverlay`, and on start does `router.push('/play?sessionId=...&duration=...&guidance=...&moodId=...')`. The session passed to the overlay is currently hardcoded inline.
 3. **`/play`** (`src/app/play/page.tsx`) — server component reads & validates the four search params, looks up the mood from `src/lib/masterdata.ts`, then renders `MeditationPlayerClient`, which wraps `MeditationPlayer` and handles navigation. Any missing/invalid param → `redirect('/mood')`. The player is a full-screen fixed overlay (it intentionally sits outside any shell layout).
 
+4. **`/studio`** (`src/app/studio/page.tsx`) — internal tool (`SessionStudio`) that generates a session's two tracks in the browser: a narration WAV (Kokoro-82M TTS loaded at runtime from jsDelivr, model weights from Hugging Face) and a procedural ambience WAV (Web Audio `OfflineAudioContext`). Logic lives in `src/lib/generation/`: `phrases.ts` (phrase bank by mood), `assemble.ts` (seeded, timed script per mood/duration/guidance), `narration.ts`, `ambience.ts` (per-mood sound profiles), `tts.ts`, `wav.ts`.
+
 Layer rules that show up across files:
 
 - **Master data** is hardcoded in `src/lib/masterdata.ts` (`moods` array). Treat it as the source of truth until a DB lands.
